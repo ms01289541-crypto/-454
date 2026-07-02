@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Browser Translation</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="app-header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="TransLens" />
+        <div class="brand-text">
+          <span class="brand-title">Smart Browser Translation</span>
+          <span class="brand-sub" id="buildLabel">ترجمة فورية لأي نص</span>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="الإعدادات">⚙️</button>
+    </header>
+
+    <!-- Settings panel (hidden by default) -->
+    <section id="settingsPanel" class="settings-panel hidden">
+
+      <div class="settings-group">
+        <div class="settings-group-title">
+          <span class="settings-group-icon">⌨️</span>
+          <span>اختصارات لوحة المفاتيح</span>
+        </div>
+        <div class="shortcut-list">
+          <div class="shortcut-row"><kbd>Alt+Q</kbd><span>فتح/إغلاق صندوق الترجمة العائم</span></div>
+          <div class="shortcut-row"><kbd>Esc</kbd><span>إغلاق صندوق الترجمة العائم</span></div>
+          <div class="shortcut-row"><kbd>Ctrl+C</kbd><span>نسخ الترجمة من الصندوق العائم وإغلاقه فورًا</span></div>
+          <div class="shortcut-row"><kbd>Ctrl</kbd><span>مسح النص في الصندوق العائم (اضغط Ctrl وحدها مرة واحدة)</span></div>
+          <div class="shortcut-row"><kbd>Tab</kbd><span>تبديل/عكس لغة الترجمة (عربي ↔ إنجليزي) — أثناء فتح الصندوق العائم</span></div>
+        </div>
+        <p class="settings-note">تعمل هذه الاختصارات سواء كانت لغة لوحة المفاتيح عربي أو إنجليزي.</p>
+
+        <div class="field field-toggle">
+          <label for="toggleCtrlClear">تفعيل مسح النص بضغط <kbd>Ctrl</kbd></label>
+          <input type="checkbox" id="toggleCtrlClear" />
+        </div>
+        <div class="field field-toggle">
+          <label for="toggleCtrlCtrlSwap">تفعيل تبديل اللغة بضغط <kbd>Tab</kbd></label>
+          <input type="checkbox" id="toggleCtrlCtrlSwap" />
+        </div>
+
+        <button id="openShortcutsBtn" class="btn btn-ghost small full-width">تعديل اختصارات Alt+Q / فتح النافذة</button>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">
+          <span class="settings-group-icon">🖱️</span>
+          <span>الترجمة عند التحديد</span>
+        </div>
+        <div class="field field-toggle">
+          <label for="toggleSelectionTranslate">ترجمة النص تلقائيًا عند تحديده في أي صفحة</label>
+          <input type="checkbox" id="toggleSelectionTranslate" />
+        </div>
+        <div class="field field-toggle">
+          <label for="togglePronunciation">إظهار زر نطق الكلمة المحددة بصوت واضح 🔊</label>
+          <input type="checkbox" id="togglePronunciation" />
+        </div>
+        <p class="settings-note">يظهر فقاعة ترجمة صغيرة بجانب النص المحدد، مع إمكانية سماع نطقها مباشرة.</p>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">
+          <span class="settings-group-icon">▶️</span>
+          <span>ترجمة فيديوهات يوتيوب</span>
+        </div>
+        <div class="field field-toggle">
+          <label for="toggleYoutubeTranslate">ترجمة الترجمة المصاحبة (CC) فوريًا فوق الفيديو</label>
+          <input type="checkbox" id="toggleYoutubeTranslate" />
+        </div>
+        <p class="settings-note">فعّلي الترجمة المصاحبة (CC) من يوتيوب، وستظهر ترجمتها فورًا فوق الفيديو. يمكن إيقافها مؤقتًا من الزر العائم أسفل يسار الصفحة.</p>
+      </div>
+
+      <div class="settings-actions">
+        <button id="saveSettingsBtn" class="btn btn-primary small">حفظ الإعدادات</button>
+        <button id="resetSettingsBtn" class="btn btn-ghost small">إعادة الافتراضي</button>
+      </div>
+      <p id="saveStatus" class="save-status"></p>
+    </section>
+
+    <!-- Main translator -->
+    <div class="lang-bar">
+      <span id="sourceLangLabel" class="lang-pill">Arabic</span>
+      <button id="swapBtn" class="icon-btn swap-btn" title="تبديل اللغات">⇄</button>
+      <span id="targetLangLabel" class="lang-pill">English</span>
+    </div>
+
+    <div class="text-block">
+      <textarea
+        id="sourceText"
+        class="text-area"
+        dir="rtl"
+        placeholder="اكتب نصًا بالعربية للترجمة..."
+        spellcheck="false"
+      ></textarea>
+      <div class="text-block-footer">
+        <span id="charCount" class="char-count">0</span>
+        <button id="clearBtn" class="btn btn-ghost small" title="مسح النص">Clear</button>
+      </div>
+    </div>
+
+    <div class="text-block">
+      <textarea
+        id="targetText"
+        class="text-area output"
+        dir="ltr"
+        placeholder="Translation will appear here..."
+        spellcheck="false"
+        readonly
+      ></textarea>
+      <div class="text-block-footer">
+        <span id="statusText" class="status-text"></span>
+        <button id="copyBtn" class="btn btn-primary small" title="نسخ الترجمة">Copy</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

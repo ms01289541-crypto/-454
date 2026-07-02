@@ -1,0 +1,488 @@
+/* ===========================================================
+   TransLens — content.css
+   Shared dark/blur visual language for both tools injected
+   into the page. Namespaced with #tl-* / .tl-* to avoid
+   colliding with the host page's CSS.
+   =========================================================== */
+
+#tl-box-root {
+  all: initial;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  box-sizing: border-box;
+}
+#tl-box-root * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* -----------------------------------------------------------
+   A) Floating quick-translate text box
+   ----------------------------------------------------------- */
+/* -----------------------------------------------------------
+   Floating quick-translate text box
+   ----------------------------------------------------------- */
+
+.tl-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.tl-box-title {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  color: #9db4ff;
+}
+
+.tl-icon-btn {
+  background: transparent;
+  border: none;
+  color: #c9c9d1;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+.tl-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.tl-box-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tl-btn {
+  background: rgba(91, 140, 255, 0.16);
+  color: #cfe0ff;
+  border: 1px solid rgba(91, 140, 255, 0.35);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.tl-btn:hover {
+  background: rgba(91, 140, 255, 0.3);
+}
+.tl-btn[disabled] {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+.tl-lang-select {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f2f2f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tl-status-message {
+  text-align: center;
+  color: #d0d0d8;
+  padding: 6px 0;
+}
+
+#tl-box-root {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: 380px;
+  max-width: 92vw;
+  direction: rtl;
+}
+
+.tl-box-card {
+  background: rgba(18, 18, 22, 0.92);
+  color: #f2f2f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  overflow: hidden;
+  animation: tl-slide-up 0.18s ease-out;
+}
+
+@keyframes tl-slide-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tl-box-lang-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 10px;
+}
+
+.tl-lang-pill {
+  font-weight: 600;
+  font-size: 12.5px;
+  color: #cfe0ff;
+}
+
+.tl-box-textarea {
+  width: 100%;
+  resize: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f2f2f5;
+  font-size: 14px;
+  line-height: 1.45;
+  padding: 8px 10px;
+  min-height: 56px;
+  max-height: 110px;
+}
+.tl-box-textarea:focus {
+  border-color: #5b8cff;
+}
+
+.tl-box-output {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.tl-box-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tl-status-message.tl-error {
+  color: #ff9a9a;
+}
+
+.tl-box-hint {
+  text-align: center;
+  font-size: 10.5px;
+  color: #74748a;
+  padding-top: 2px;
+}
+.tl-box-hint kbd {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 10px;
+}
+
+/* -----------------------------------------------------------
+   D) Auto-translate-on-selection bubble
+   ----------------------------------------------------------- */
+
+#tl-sel-root {
+  all: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  display: none;
+}
+
+.tl-sel-card {
+  position: absolute;
+  min-width: 180px;
+  max-width: 300px;
+  background: rgba(18, 18, 22, 0.92);
+  color: #f2f2f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.45;
+  animation: tl-pop-in 0.13s ease-out;
+}
+
+@keyframes tl-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tl-sel-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tl-sel-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.tl-sel-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.tl-sel-original {
+  font-size: 11px;
+  color: #9db4ff;
+  font-weight: 600;
+  word-break: break-word;
+  opacity: 0.9;
+}
+
+.tl-sel-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tl-sel-icon-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c9c9d1;
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tl-sel-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.tl-sel-loading {
+  color: #9a9aa5;
+  font-size: 12px;
+}
+
+.tl-sel-error {
+  color: #ff9a9a;
+  font-size: 12px;
+}
+
+/* -----------------------------------------------------------
+   E) YouTube live caption translation
+   ----------------------------------------------------------- */
+
+#tl-yt-overlay {
+  all: initial;
+  position: absolute;
+  left: 50%;
+  bottom: 112px;
+  transform: translateX(-50%);
+  z-index: 2147483000;
+  max-width: 78%;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  pointer-events: none;
+  display: none;
+  opacity: 1;
+  transition: opacity 0.38s ease;
+  --tl-yt-color: #ffffff;
+  --tl-yt-size: 19px;
+}
+#tl-yt-overlay.tl-yt-fade-out {
+  opacity: 0;
+}
+#tl-yt-overlay .tl-yt-line {
+  display: inline-block;
+  background: transparent;
+  color: var(--tl-yt-color);
+  font-size: var(--tl-yt-size);
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 2px 10px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.7);
+  direction: rtl;
+}
+
+#tl-yt-toggle {
+  all: initial;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#tl-yt-toggle button {
+  background: rgba(18, 18, 22, 0.92);
+  color: #cfe0ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#tl-yt-toggle button:hover {
+  background: rgba(40, 40, 50, 0.95);
+}
+#tl-yt-toggle button.tl-yt-on {
+  border-color: rgba(91, 140, 255, 0.6);
+  color: #9db4ff;
+}
+#tl-yt-toggle .tl-yt-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #555;
+}
+#tl-yt-toggle button.tl-yt-on .tl-yt-dot {
+  background: #6be08a;
+}
+#tl-yt-toggle .tl-yt-gear-btn {
+  background: rgba(18, 18, 22, 0.92);
+  color: #cfe0ff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#tl-yt-toggle .tl-yt-gear-btn:hover {
+  background: rgba(40, 40, 50, 0.95);
+}
+
+/* Floating settings panel for the YouTube translation button */
+#tl-yt-settings {
+  all: initial;
+  position: fixed;
+  left: 16px;
+  bottom: 58px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  direction: rtl;
+  display: none;
+}
+#tl-yt-settings.tl-yt-settings-open {
+  display: block;
+}
+#tl-yt-settings .tl-yt-settings-card {
+  background: rgba(20, 20, 25, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  width: 230px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  color: #f2f2f5;
+}
+#tl-yt-settings .tl-yt-settings-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #cfe0ff;
+  margin-bottom: 10px;
+}
+#tl-yt-settings .tl-yt-settings-row {
+  margin-bottom: 12px;
+}
+#tl-yt-settings .tl-yt-settings-row:last-child {
+  margin-bottom: 0;
+}
+#tl-yt-settings label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  color: #c9c9d1;
+  margin-bottom: 5px;
+}
+#tl-yt-settings input[type="range"] {
+  width: 100%;
+}
+#tl-yt-settings input[type="color"] {
+  width: 100%;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  padding: 2px;
+}
+#tl-yt-settings .tl-yt-settings-swatches {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+#tl-yt-settings .tl-yt-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+
+/* -----------------------------------------------------------
+   C) Copy confirmation toast
+   ----------------------------------------------------------- */
+
+#tl-toast {
+  all: initial;
+  position: fixed;
+  left: 50%;
+  bottom: 90px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: rgba(34, 38, 46, 0.97);
+  color: #f2f2f5;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+  direction: rtl;
+}
+#tl-toast.tl-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#tl-toast .tl-toast-check {
+  color: #6be08a;
+  font-size: 14px;
+}

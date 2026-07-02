@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Browser Translation",
+  "version": "1.4.8",
+  "description": "ترجمة فورية بأي طريقة تحبيها: اكتبي نصًا أو الصق محتوى ليُترجم فورًا — كله في إضافة واحدة.",
+
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "commands": {
+    "toggle-quick-box": {
+      "suggested_key": {
+        "default": "Alt+Q"
+      },
+      "description": "فتح/إغلاق صندوق الترجمة العائم"
+    },
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+T"
+      },
+      "description": "فتح نافذة TransLens الرئيسية"
+    }
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["modules/shortcut-manager.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_start"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
